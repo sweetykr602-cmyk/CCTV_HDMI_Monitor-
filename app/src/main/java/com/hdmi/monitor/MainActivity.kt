@@ -16,6 +16,7 @@ import com.jiangdg.ausbc.callback.ICameraStateCallBack
 import com.jiangdg.ausbc.callback.IDeviceConnectCallBack
 import com.jiangdg.ausbc.camera.CameraUVC
 import com.jiangdg.ausbc.camera.bean.CameraRequest
+import com.jiangdg.ausbc.render.env.RotateType
 import com.jiangdg.ausbc.widget.AspectRatioTextureView
 
 class MainActivity : AppCompatActivity() {
@@ -80,16 +81,15 @@ class MainActivity : AppCompatActivity() {
                 currentCamera = null
             }
 
-            override fun onConnectDev(device: UsbDevice?, ctrlBlock: MultiCameraClient.UsbControlBlock?) {
+            override fun onConnectDev(device: UsbDevice?, ctrlBlock: Any?) {
                 device ?: return
-                ctrlBlock ?: return
                 runOnUiThread {
                     statusText.text = "Connecting video stream..."
                 }
-                openHdmiStream(device, ctrlBlock)
+                openHdmiStream(device)
             }
 
-            override fun onDisConnectDec(device: UsbDevice?, ctrlBlock: MultiCameraClient.UsbControlBlock?) {
+            override fun onDisConnectDec(device: UsbDevice?, ctrlBlock: Any?) {
                 currentCamera?.closeCamera()
                 currentCamera = null
             }
@@ -103,7 +103,7 @@ class MainActivity : AppCompatActivity() {
         cameraClient?.register()
     }
 
-    private fun openHdmiStream(device: UsbDevice, ctrlBlock: MultiCameraClient.UsbControlBlock) {
+    private fun openHdmiStream(device: UsbDevice) {
         val camera = CameraUVC(this, device)
         currentCamera = camera
 
@@ -111,7 +111,7 @@ class MainActivity : AppCompatActivity() {
             .setPreviewWidth(1280)
             .setPreviewHeight(720)
             .setRenderMode(CameraRequest.RenderMode.OPENGL)
-            .setDefaultRotateType(com.jiangdg.ausbc.render.env.RotateType.ANGLE_0)
+            .setDefaultRotateType(RotateType.ANGLE_0)
             .setAudioSource(CameraRequest.AudioSource.NONE)
             .create()
 
