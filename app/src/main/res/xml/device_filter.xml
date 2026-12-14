@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- UVC Video Class (Class 239, Subclass 2, Protocol 1) -->
+    <usb-device class="239" subclass="2" protocol="1" />
+    <!-- Generic Video Interface Class (14) -->
+    <usb-device class="14" />
+</resources>
